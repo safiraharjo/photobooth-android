@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="monospace"
             android:letterSpacing="0.2"
-            android:text="PHOTO 1 OF 4"
+            android:text="PHOTO 1 OF 3"
             android:textColor="@color/cream"
             android:textSize="18sp" />
 
@@ -87,7 +87,7 @@
             android:layout_marginTop="8dp"
             android:fontFamily="monospace"
             android:letterSpacing="0.1"
-            android:text="four shots · one strip"
+            android:text="three shots · one strip"
             android:textColor="@color/ink_soft"
             android:textSize="16sp" />
 
