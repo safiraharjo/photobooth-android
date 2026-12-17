@@ -1,8 +1,8 @@
 # Photobooth (Android)
 
-Vintage photobooth app for a OnePlus 5T (OxygenOS 9.0.4 = Android 9). Works on Android 8.0+.
+Vintage photobooth app (3 portrait photos per 2x6" strip) for a OnePlus 5T (OxygenOS 9.0.4 = Android 9). Works on Android 8.0+.
 
-**Flow:** START -> 3-2-1 countdown -> white "flash" + photo (x4) -> black-bordered photo strip
+**Flow:** START -> 3-2-1 countdown -> white "flash" + photo (x3) -> black-bordered photo strip
 saved to Gallery (Pictures/Photobooth) -> REDO or PRINT -> back to START.
 The screen stays on while the app is open.
 
@@ -27,8 +27,10 @@ switch it on under Settings -> Bluetooth & device connection -> Printing. The SE
 be on the same Wi-Fi (or the phone joined to the printer's own network). The first time, pick the
 SELPHY and the postcard / 4x6 paper size in the print dialog, then tap the print button.
 
-By default the app prints the strip twice side by side so it fills one 4x6" postcard exactly;
-cut down the middle for two strips.
+Each print is two copies of the strip side by side, filling one 4x6" SELPHY postcard exactly;
+cut along the thin white line down the middle for two 2x6" strips.
+
+The strip carries a small caption in its bottom-right border (text, size and colour are in Config.kt).
 
 ## Tweaks: app/src/main/java/com/photobooth/vintage/Config.kt
 Shots per strip, countdown length, black & white vs faded colour, mirrored selfies,

@@ -2,17 +2,13 @@ package com.photobooth.vintage
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Matrix
-import android.graphics.Paint
-import java.util.Random
 import kotlin.math.min
 
 /**
  * Turns a raw camera JPEG into a "came out of an old photobooth" frame:
- * soft focus, blown-out flash highlights, crushed shadows, faded blacks,
- * vignette, film grain, a warm tint, and a few specks of dust.
+ * soft focus, blown-out flash highlights, crushed shadows, faded blacks, a vignette and a warm tint.
+ * (No grain, no dust or scratches: the photos stay clean.)
  */
 object VintageFilter {
 
@@ -20,7 +16,6 @@ object VintageFilter {
         val upright = decodeUpright(jpeg, rotationDegrees, outW)
         val framed = cropAndScale(upright, outW, outH)
         applyLook(framed)
-        addDust(framed)
         return framed
     }
 
@@ -72,7 +67,6 @@ object VintageFilter {
         val px = IntArray(w * h)
         bmp.getPixels(px, 0, w, 0, 0, w, h)
 
-        val rnd = Random()
         val cx = w / 2f
         val cy = h / 2f
         val maxD2 = cx * cx + cy * cy
@@ -102,46 +96,22 @@ object VintageFilter {
 
                 val dx = x - cx
                 val vignette = 1f - 0.5f * ((dx * dx + dy * dy) / maxD2)
-                val grain = (rnd.nextFloat() - 0.5f) * 0.14f
 
-                val ro = shade(r, vignette, grain)
-                val go = shade(g, vignette, grain)
-                val bo = shade(b, vignette, grain)
+                val ro = shade(r, vignette)
+                val go = shade(g, vignette)
+                val bo = shade(b, vignette)
                 px[i] = (0xFF shl 24) or (ro shl 16) or (go shl 8) or bo
             }
         }
         bmp.setPixels(px, 0, w, 0, 0, w, h)
     }
 
-    private fun shade(v: Float, vignette: Float, grain: Float): Int {
+    private fun shade(v: Float, vignette: Float): Int {
         // flash exposure + punchy contrast: highlights blow out, shadows crush
         var t = (v * 1.10f - 0.5f) * 1.35f + 0.5f
-        t = t * vignette + grain
+        t *= vignette
         // faded print: blacks never get fully black, whites never fully white
         t = 0.05f + t.coerceIn(0f, 1f) * 0.90f
         return (t * 255f + 0.5f).toInt()
-    }
-
-    private fun addDust(bmp: Bitmap) {
-        val canvas = Canvas(bmp)
-        val rnd = Random()
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-
-        repeat(16) {
-            paint.color = if (rnd.nextBoolean()) Color.argb(70, 255, 255, 255) else Color.argb(60, 0, 0, 0)
-            canvas.drawCircle(
-                rnd.nextFloat() * bmp.width,
-                rnd.nextFloat() * bmp.height,
-                1.5f + rnd.nextFloat() * 3.5f,
-                paint
-            )
-        }
-
-        paint.color = Color.argb(45, 255, 255, 255)
-        paint.strokeWidth = 1.5f
-        repeat(rnd.nextInt(3)) {
-            val x = rnd.nextFloat() * bmp.width
-            canvas.drawLine(x, 0f, x + (rnd.nextFloat() - 0.5f) * 20f, bmp.height.toFloat(), paint)
-        }
     }
 }
