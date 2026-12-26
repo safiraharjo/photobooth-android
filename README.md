@@ -27,18 +27,17 @@ This is only needed once: from v2.0 on, every build is signed with the same key,
 Install Android Studio (or JDK 17 + Gradle 8.9 + the Android SDK), open this folder, and run
 `gradle assembleDebug`. The APK ends up in `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Printing to the Canon SELPHY
+## Printing to the Canon SELPHY CP1500
 The app prints through Android's built-in print system, so the phone needs a print service for
 the SELPHY: install **Canon Print Service** from the Play Store (or use Mopria Print Service) and
 switch it on under Settings -> Bluetooth & device connection -> Printing. The SELPHY and phone must
-be on the same Wi-Fi (or the phone joined to the printer's own network). The first time, pick the
-SELPHY and the postcard / 4x6 paper size in the print dialog, then tap the print button.
+be on the same Wi-Fi (or the phone joined to the printer's own network). In the print dialog keep the
+paper size on **4x6 in** (as in your first test print) and the paper type on postcard.
 
-Each print is two copies of the strip side by side, filling one 4x6" SELPHY postcard exactly;
-cut along the thin white line down the middle for two 2x6" strips.
-
-The strip carries a small caption in its bottom-right border (text, size and colour are in Config.kt).
+Each print is two copies of the strip side by side, centred in the area the CP1500 really prints on its
+postcard paper (about 98 x 148 mm, between the tear-off perforations), with a hairline of white paper between
+the strips: cut along that line for two strips. Each photo is 38 x 46 mm in a black border.
 
 ## Tweaks: app/src/main/java/com/photobooth/vintage/Config.kt
 Shots per strip, countdown length, black & white vs faded colour, mirrored selfies,
-two-up printing, strip size / border width.
+copies per print, cut-line width, photo size, border widths, print position.

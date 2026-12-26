@@ -11,8 +11,8 @@ android {
         applicationId = "com.photobooth.vintage"
         minSdk = 26          // Android 8.0+  (OnePlus 5T on OxygenOS 9.0.4 = Android 9 / API 28)
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 9
+        versionName = "2.7"
     }
 
     // One fixed key for every build, so a new APK installs over the previous one.

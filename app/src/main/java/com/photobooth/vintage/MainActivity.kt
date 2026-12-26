@@ -105,6 +105,7 @@ class MainActivity : AppCompatActivity() {
         startButton = findViewById(R.id.startButton)
         startMessage = findViewById(R.id.startMessage)
         versionText = findViewById(R.id.versionText)
+        findViewById<TextView>(R.id.taglineText).text = "${Config.SHOT_COUNT} shots · one strip"
         versionText.text = try {
             "v" + packageManager.getPackageInfo(packageName, 0).versionName
         } catch (e: Exception) {
@@ -349,7 +350,7 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 val sheet = withContext(Dispatchers.Default) {
-                    if (Config.PRINT_TWO_UP) StripMaker.twoUp(strip) else strip
+                    if (Config.COPIES > 1) StripMaker.printSheet(strip) else strip
                 }
                 val helper = PrintHelper(this@MainActivity)
                 helper.scaleMode = PrintHelper.SCALE_MODE_FIT

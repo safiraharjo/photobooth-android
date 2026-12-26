@@ -15,32 +15,37 @@ object Config {
     /** true = classic black & white booth look, false = faded warm colour. */
     const val BLACK_AND_WHITE = true
 
-    /** Print two copies of the strip side by side on one 4x6" sheet = exactly what a SELPHY postcard holds. */
-    const val PRINT_TWO_UP = true
+    /** How many copies of the strip go side by side on each print (1 = just the one strip, 2 or 3 = a cut-apart sheet). */
+    const val COPIES = 2
 
-    /**
-     * Bare-paper gap between the two strips on the print, as a cutting guide. 24 px = 1 mm. Keep it even.
-     * Both strips keep their full, equal borders; the whole sheet shrinks about 1% to make room.
-     */
-    const val CUT_GAP = 24
+    /** Bare-paper gap between neighbouring strips on the print, as a cutting guide. 12 px = about 0.5 mm (23 px = 1 mm). */
+    const val CUT_GAP = 12
 
     const val GALLERY_FOLDER = "Photobooth"
 
-    // ---- strip geometry, in pixels: 1202 x 3606 = a 2x6 inch strip (1:3) at ~600 dpi ----
-    // Three photos of exactly 22:25 (about 41 x 46.5 mm on a 2x6" strip). The black border is the same
-    // width on all four sides (4.9 mm); the black gaps between photos are 1.5 mm.
-    // Trade-off: on a 2x6" strip with three photos, thinner border = bigger photos = a squarer photo shape.
-    const val STRIP_W = 1202
-    const val STRIP_H = 3606
-    const val BORDER = 117
-    const val GAP = 36
-    const val PHOTO_W = STRIP_W - 2 * BORDER                                           // 968
-    const val PHOTO_H = (STRIP_H - 2 * BORDER - (SHOT_COUNT - 1) * GAP) / SHOT_COUNT   // 1100
+    // ---- the print sheet: a 4x6" page (what Android sends the SELPHY) at 600 dpi ----
+    // Measured from a real CP1500 print: it enlarges that page ~3.5% (so 1 px lands as ~0.0438 mm on the
+    // paper, i.e. ~22.8 px per printed mm) and only the postcard between the tear-off perforations
+    // (about 98 x 148 mm) is yours; it also sits ~1 mm lower than centre. The strips are centred in that
+    // area with plain white paper around them. If a print comes out shifted, nudge PRINT_SHIFT_Y
+    // (23 px = 1 mm; positive = strips move down on the paper).
+    const val SHEET_W = 2400
+    const val SHEET_H = 3600
+    const val PRINT_SHIFT_Y = 26
 
-    // ---- caption printed in the bottom-right of the strip's border ----
-    const val CAPTION_MAIN = "SAFIRA\u2019S 30"          // then a superscript "th", then the emoji
-    const val CAPTION_SUP = "th"
-    const val CAPTION_TAIL = " \uD83C\uDF78"             // cocktail glass
-    const val CAPTION_SIZE_PX = 52f                      // about 6 pt on the printed strip
-    val CAPTION_COLOR: Int = 0xFFC4C4C4.toInt()          // light grey
+    // ---- one strip ----
+    // Photos: 868 x 1050 px = 38.0 x 46.0 mm. Around them a black border of 68 px = 3.0 mm on the left and
+    // right and 78 px = 3.4 mm on the top and bottom, with 36 px = 1.6 mm black gaps between the photos.
+    // So a strip is 1004 x 3378 px = 44.0 x 148.0 mm, and two strips plus the cut gap use 88.5 of the 98 mm of
+    // paper width (about 4.8 mm of white either side).
+    // The strip is already as tall as the printer can print (about 148 mm), so a thicker top/bottom border
+    // means shorter photos (and the other way round). The side borders can be changed freely: 23 px = 1 mm.
+    // 4 shots of this size will not fit a strip.
+    const val PHOTO_W = 868
+    const val PHOTO_H = 1050
+    const val BORDER_SIDE = 68
+    const val BORDER_TB = 78
+    const val GAP = 36
+    const val STRIP_W = PHOTO_W + 2 * BORDER_SIDE
+    const val STRIP_H = SHOT_COUNT * PHOTO_H + (SHOT_COUNT - 1) * GAP + 2 * BORDER_TB
 }
